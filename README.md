@@ -55,6 +55,14 @@ Then ask: *"What does John three sixteen say in the KJV?"*,
 | `list_books` | All 66 books with chapter counts |
 | `list_versions` | Available versions |
 | `verse_of_the_day` | Daily rotating verse |
+| `setup_guide` | Install snippet per MCP client |
+| `openapi_discovery` | Bundled OpenAPI 3.1 (verified public GETs only) |
+| `mcp_discovery` | Registry metadata, safety model, related packages |
+
+9 tools, all read-only (`readOnlyHint`), no API key — bring your own
+MCP client/model. Also resources (`bible://versions`,
+`bible://openapi.json`, `bible://setup`) and prompts (`bible_study`,
+`verse_reflection`). `search_scripture` accepts a `limit`.
 
 ## Configuration
 

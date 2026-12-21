@@ -21,7 +21,7 @@ function rpc(messages) {
         if (out.length === messages.filter((m) => m.id !== undefined).length) {
           proc.kill();
           clearTimeout(timer);
-          resolve(out);
+          resolve(out.sort((a,b)=>a.id-b.id));
         }
       }
     });
@@ -47,4 +47,26 @@ test('initialize, tools/list, parse_reference round-trip', async () => {
   assert.strictEqual(parsed.normalized, 'John 3:16');
   const versions = JSON.parse(res[3].result.content[0].text);
   assert.strictEqual(versions.versions.length, 11);
+});
+
+test('0.2.0 discovery/setup, resources, prompts, version validation', async () => {
+  const res = await rpc([
+    { jsonrpc: '2.0', id: 1, method: 'initialize', params: {} },
+    { jsonrpc: '2.0', id: 2, method: 'tools/list' },
+    { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'setup_guide', arguments: { client: 'vscode' } } },
+    { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'openapi_discovery', arguments: {} } },
+    { jsonrpc: '2.0', id: 5, method: 'resources/list' },
+    { jsonrpc: '2.0', id: 6, method: 'prompts/get', params: { name: 'bible_study', arguments: { topic_or_reference: 'Psalm 23', version: 'KJV' } } },
+    { jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name: 'get_passage', arguments: { reference: 'John 3:16', version: 'XXX' } } },
+  ]);
+  assert.strictEqual(res[0].result.serverInfo.version, '0.2.0');
+  const tools = res[1].result.tools;
+  assert.strictEqual(tools.length, 9);
+  assert.ok(tools.every((t) => t.annotations && t.annotations.readOnlyHint === true));
+  assert.ok(JSON.parse(res[2].result.content[0].text).config.servers.bible);
+  assert.strictEqual(JSON.parse(res[3].result.content[0].text).openapi.openapi, '3.1.0');
+  assert.strictEqual(res[4].result.resources.length, 3);
+  assert.ok(res[5].result.messages[0].content.text.includes('Psalm 23'));
+  assert.strictEqual(res[6].result.isError, true);
+  assert.ok(res[6].result.content[0].text.includes('Unknown version'));
 });

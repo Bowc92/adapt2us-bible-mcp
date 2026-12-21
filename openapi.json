@@ -1,0 +1,140 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ADAPT2US Bible public read API",
+    "version": "0.2.0",
+    "description": "Verified public, no-key, read-only GET endpoints used by adapt2us-bible-mcp. 11 public-domain/open versions with attribution.",
+    "contact": {
+      "name": "ADAPT2US",
+      "url": "https://bible.adapt2us.com"
+    },
+    "license": {
+      "name": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://bible.adapt2us.com"
+    }
+  ],
+  "paths": {
+    "/app/api/passage": {
+      "servers": [
+        {
+          "url": "https://bible.adapt2us.com"
+        }
+      ],
+      "get": {
+        "operationId": "biblePassage",
+        "summary": "Bible passage by reference (11 open versions)",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "query",
+            "required": true,
+            "description": "e.g. John 3:16",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "description": "WEB, KJV, BSB, ...",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/app/api/search": {
+      "servers": [
+        {
+          "url": "https://bible.adapt2us.com"
+        }
+      ],
+      "get": {
+        "operationId": "bibleSearch",
+        "summary": "Full-text scripture search",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Words or phrase",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "description": "Version code",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "book",
+            "in": "query",
+            "required": false,
+            "description": "Optional book filter",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/app/api/books": {
+      "servers": [
+        {
+          "url": "https://bible.adapt2us.com"
+        }
+      ],
+      "get": {
+        "operationId": "bibleBooks",
+        "summary": "All 66 books with chapter counts",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

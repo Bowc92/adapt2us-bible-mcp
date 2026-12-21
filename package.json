@@ -1,6 +1,6 @@
 {
   "name": "adapt2us-bible-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Bible MCP server: scripture for Claude, ChatGPT, Cursor and VS Code. 11 open versions, typo/spoken reference parsing, full-text search. No API key.",
   "main": "index.js",
   "bin": {
@@ -32,7 +32,9 @@
     "README.md",
     "LICENSE",
     "CONTRIBUTING.md",
-    "server.json"
+    "server.json",
+    "openapi.json",
+    "CHANGELOG.md"
   ],
   "repository": {
     "type": "git",
@@ -43,7 +45,7 @@
   },
   "mcpName": "io.github.Bowc92/adapt2us-bible-mcp",
   "dependencies": {
-    "adapt2us-agent-connector": "^0.1.0",
+    "adapt2us-agent-connector": "^0.2.0",
     "adapt2us-bible-ref": "^0.1.0"
   }
 }
